@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#113048"><link rel="icon" href="data:,"><title>口腔影像笔记 · 2026.12.17</title>
+<link rel="stylesheet" href="assets/reader.css">
+<script src="assets/index.js"></script><script src="assets/data.js"></script>
+</head><body>
+<header><div class="wrap head"><div class="brand"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 15V5h10M28 5h10v10M4 27v10h10M28 37h10V27"/><path d="M13 22c-7-14 3-13 8-11 4-2 15-3 8 11-1 5-1 10-4 10s-1-10-4-10-1 10-4 10-3-6-4-10Z"/></svg><div><b>口腔影像笔记</b><small>2026.12.17　/　CBCT 录屏</small></div></div>
+<nav><button data-tab="key" class="on">重点图解</button><button data-tab="viewer">联动切片</button><button data-tab="mesh">三维模型</button><button data-tab="quality">资料核对</button></nav>
+<div class="extras"><a class="pdf" href="./">后牙定位</a><a class="pdf" href="review.pdf">报告 PDF</a></div></div></header>
+<main class="wrap">
+<div class="notice"><span>个人阅片辅助</span>拍摄时 11 号牙尚未做根管。以下重建来自压缩录屏，仅供了解位置与复诊沟通，不能用于诊断或测量。</div>
+<section id="key">
+<div id="jumpbar" class="bar"><button data-id="11" class="on">11　右上中切牙</button><button data-id="12">12　右上侧切牙</button><button data-id="21">21　左上中切牙</button><button data-id="22">22　左上侧切牙</button><button data-id="R">右后牙</button><button data-id="L">左后牙</button><button data-id="arch">牙弓概览</button></div>
+<div class="layout"><article class="stage">
+<div class="stagebar"><strong id="keytitle"></strong><span id="keytag"></span></div>
+<div id="keyimgs"></div><div class="caption" id="keycap"></div></article>
+<aside><span class="eyebrow" id="keyhint"></span><h1 id="keyheading"></h1><div id="keydesc"></div>
+<h3>复诊时可以问</h3><p id="keyask"></p><div class="actions"><button class="go" id="focus">在切片中定位</button><button id="model">查看三维区域</button></div></aside></div>
+</section>
+<section id="viewer" hidden>
+<div class="bar" id="preset"></div>
+<div class="stage">
+<div class="stagebar"><strong>三向联动 <span id="curs"></span></strong><span id="ts"></span></div>
+<div id="loading" role="status" hidden></div><div class="views"><div><label>轴位 <em>录屏原切片</em></label><div class="plane"><canvas width="664" height="664" id="ax"></canvas><b class="left">右</b><b class="right">左</b><b class="top">前</b></div></div>
+<div><label>冠状位 <em>重建</em></label><div class="plane"><canvas width="664" height="666" id="cor"></canvas><b class="left">右</b><b class="right">左</b><b class="top">上</b></div></div>
+<div><label>矢状位 <em>重建</em></label><div class="plane"><canvas width="664" height="666" id="sag"></canvas><b class="left">前</b><b class="right">后</b><b class="top">上</b></div></div></div>
+<div id="message">正在加载切片…</div>
+<div class="transport"><button id="prev" aria-label="上一层">−</button><button id="play">播放</button><button id="next" aria-label="下一层">＋</button><input aria-label="轴位层号" type="range" id="z" min="0" max="543"><input type="number" aria-label="跳到指定层" min="0" max="543" id="num"><span> / 543</span></div>
+<div class="tools"><a id="save" hidden download>保存该层 PNG ↓</a><label><input type="checkbox" id="cross" checked>定位线</label><label>亮度<input type="range" id="light" min="-60" max="60" value="0"></label><label>对比度<input type="range" id="contrast" min="60" max="190" value="100"></label><button id="restore">复位</button></div>
+</div>
+<p class="note">点击任一切面可移动定位线，用滚轮切换该方向的层面。键盘 ← → 逐张查看轴位图。轴位保留录屏的加载圈和标尺，另外两向来自重采样，橙色短线标出缺层位置。右和左按本人方向标示。</p>
+</section>
+<section id="mesh" hidden>
+<div class="bar"><button id="layered" data-mid="overlay">半透明叠加</button><label id="degree" hidden>外层不透明度 <input type="range" id="opacity" value="25" min="0" max="100">　<output id="percent">25%</output></label></div>
+<div class="bar" id="models"><button data-mid="jaws">颌骨与牙列</button><button data-mid="dental">高亮组织</button><button data-mid="incisors">上门牙区</button><button data-mid="12">12 区</button><button data-mid="11">11 区</button><button data-mid="21">21 区</button><button data-mid="22">22 区</button></div>
+<div class="layout"><article class="stage"><div class="stagebar"><strong id="meshname"></strong><span>显示灰度等值面 · 无标定</span></div><div id="surface"></div>
+<div id="angles" class="bar"><button data-dir="front">正面</button><button data-dir="right">本人右侧</button><button data-dir="left">本人左侧</button><button data-dir="top">俯视</button><button data-dir="bottom">仰视</button><button data-dir="oblique">重置</button></div></article>
+<aside><span class="eyebrow">空间关系</span><h2>怎样看这个模型</h2><p id="meshdesc"></p><p>拖动旋转，滚轮或双指缩放，右键拖动平移。正面视角下，画面左侧对应你本人的右侧。</p><h3>注意边界</h3><p>组织可能粘连或断开。屏幕标尺、阈值和视野裁切均会留下缺口，尤其是本人左后牙区。孔洞不能解释为骨缺损。模型没有经过尺寸标定，不可用于手术、制作牙冠或打印医疗器械。</p><div class="actions"><button class="go" id="back">定位切片</button><a id="glb" hidden download>下载 GLB ↓</a></div></aside></div>
+</section>
+<section id="quality" hidden><div class="layout"><article class="paper">
+<div class="eyebrow">2026.12.17 录屏所示检查时间</div><h1>从视频到切片</h1>
+<p>13 分 44.57 秒的录屏共 24,737 帧。逐帧比较层号、位置读数和图像变化，同一层只保存一张。末尾又出现的 490、491 已去重，0、1 来自回到序列开头后录到的画面。层号按原界面从 0 起算。</p>
+<div class="stats"><div><b>535</b>已截取</div><div><b>544</b>序列标称</div><div><b>98.3%</b>层号覆盖率</div></div>
+<p>下方各格对应一个层号。橙色表示没有录到的 2、3、4、148、244、288、331、348、379 层。点击格子即可跳转。</p>
+<div id="matrix"></div>
+<div class="actions"><a href="index.csv" download>逐层时间索引 CSV ↓</a><a href="labels.png" target="_blank">对照原屏层号 ↗</a></div>
+</article>
+<aside><h2>处理说明</h2><p>录屏画幅 332 × 720。每张 PNG 截取同一块 332 × 332 像素的灰度画面，去掉姓名和就诊号，保留少量界面标记。这些图像仍属于个人健康资料。</p>
+<p>重建时遮去方向文字、标尺和加载圈所在的小块范围，缺层以相邻层线性插值，仅用于纵切面、牙弓投影和模型。轴位截图和原始索引保留缺口。</p>
+<p>层厚栏为 0.15，层位置读数的步长约为 0.15。依据界面尺标估计纵横显示比例为 0.612，缺少 DICOM 标定。显示亮度不等于组织密度。</p>
+<p>表面模型经过平滑与网格简化。单牙视图用近牙长轴的局部裁切，包含邻近结构。请由医生查看完整 DICOM 并结合口内检查。</p></aside></div></section>
+</main>
+<footer class="wrap">由录屏重建　·　供复诊时参考　·　不用于诊断或测量</footer>
+<script src="assets/reader.js"></script></body></html>
